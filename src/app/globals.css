@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #020617;
+}
+
+html,
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, rgba(236, 72, 153, 0.12), transparent 60%),
+    #020617;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Status badge */
+.badge {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+.badge-draft { @apply bg-slate-700 text-slate-200; }
+.badge-pending { @apply bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/30; }
+.badge-approved { @apply bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30; }
+.badge-rejected { @apply bg-rose-500/15 text-rose-300 ring-1 ring-rose-500/30; }
+.badge-publishing { @apply bg-sky-500/15 text-sky-300 ring-1 ring-sky-500/30; }
+.badge-published { @apply bg-teal-500/15 text-teal-300 ring-1 ring-teal-500/30; }
+
+.card {
+  @apply rounded-2xl border border-slate-800/80 bg-slate-900/60 shadow-lg shadow-black/20;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition;
+}
+.btn-primary {
+  @apply bg-gradient-to-r from-indigo-500 to-fuchsia-500 text-white hover:from-indigo-400 hover:to-fuchsia-400;
+}
+.btn-secondary {
+  @apply bg-slate-800 text-slate-100 ring-1 ring-slate-700 hover:bg-slate-700;
+}
+.btn-ghost {
+  @apply text-slate-300 hover:bg-slate-800;
+}
+.btn-danger {
+  @apply bg-rose-600/90 text-white hover:bg-rose-500;
+}
+.btn-success {
+  @apply bg-emerald-600/90 text-white hover:bg-emerald-500;
+}
+
+.input {
+  @apply w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500;
+}
+.textarea {
+  @apply w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500;
+}
+
+/* Touch-friendly swipe buttons */
+.swipe-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.swipe-actions .btn {
+  min-height: 44px;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Mobile-first responsive video card */
+.video-card {
+  @apply card overflow-hidden;
+}
+.video-card video {
+  @apply w-full bg-black;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .video-card video {
+    aspect-ratio: 16 / 9;
+  }
+}
