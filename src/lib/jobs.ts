@@ -176,7 +176,7 @@ export function parseJob(job: any) {
     platforms: parseJson<string[]>(job.platforms, []),
     platformsJson: parseJson<Record<string, unknown>[] | null>(job.platformsJson, null),
     scenePrompts: parseJson<ScenePrompt[]>(job.scenePrompts, []),
-    metadata: parseJson<Record<string, unknown>>(job.metadata, null),
+    metadata: parseJson<Record<string, unknown> | null>(job.metadata, null),
     status: job.status as Status,
   };
 }

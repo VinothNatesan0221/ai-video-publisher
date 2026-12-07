@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  YouTube,
+  Youtube,
   Instagram,
   Facebook,
   Plus,
@@ -107,7 +107,7 @@ export default function SettingsPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/15">
-                <YouTube className="h-5 w-5 text-red-400" />
+                <Youtube className="h-5 w-5 text-red-400" />
               </div>
               <div>
                 <h2 className="font-semibold">YouTube</h2>
@@ -129,7 +129,7 @@ export default function SettingsPage() {
             <div className="mt-4 flex gap-2">
               <button
                 onClick={() => handleConnect("youtube")}
-                disabled={actionLoading}
+                disabled={actionLoading === "youtube"}
                 className="btn btn-primary"
               >
                 {actionLoading === "youtube" ? <Loader2 className="h-4 w-4 animate-spin" /> : <>+ Connect Account</>}
@@ -145,7 +145,7 @@ export default function SettingsPage() {
                 <div key={t.id} className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/50 p-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-500/15">
-                      <YouTube className="h-4 w-4 text-red-400" />
+                      <Youtube className="h-4 w-4 text-red-400" />
                     </div>
                     <div>
                       <div className="font-medium">{t.name || t.email || "YouTube Channel"}</div>
@@ -202,7 +202,7 @@ export default function SettingsPage() {
             <div className="mt-4 flex gap-2">
               <button
                 onClick={() => handleConnect("meta")}
-                disabled={actionLoading}
+                disabled={actionLoading === "meta"}
                 className="btn btn-primary"
               >
                 {actionLoading === "meta" ? <Loader2 className="h-4 w-4 animate-spin" /> : <>+ Connect Meta Account</>}

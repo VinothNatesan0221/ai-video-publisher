@@ -7,8 +7,9 @@ import ReviewClient from "./ReviewClient";
 
 export const revalidate = 0;
 
-export default async function JobPage({ params }: { params: { id: string } }) {
-  const job = await prisma.videoJob.findUnique({ where: { id: params.id } });
+export default async function JobPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const job = await prisma.videoJob.findUnique({ where: { id } });
   if (!job) notFound();
   const j = parseJob(job);
   return (

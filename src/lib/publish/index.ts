@@ -84,8 +84,8 @@ export async function publishApprovedJob(jobId: string, plan: PublishPlan): Prom
         accountId: plan.accountId,
         caption: description,
       });
-      if (r.postIds.instagram) results.push({ platform: "instagram", id: r.postIds.instagram, urls: r.urls });
-      if (r.postIds.facebook) results.push({ platform: "facebook", id: r.postIds.facebook, urls: r.urls });
+      if (r.postIds.instagram) results.push({ platform: "instagram", id: r.postIds.instagram, url: r.urls[0] });
+      if (r.postIds.facebook) results.push({ platform: "facebook", id: r.postIds.facebook, url: r.urls[0] });
       metaPostId = r.postIds.instagram || r.postIds.facebook;
     } catch (err) {
       results.push({

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Plus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { parseJob } from "@/lib/jobs";
 import StatusBadge from "@/components/StatusBadge";

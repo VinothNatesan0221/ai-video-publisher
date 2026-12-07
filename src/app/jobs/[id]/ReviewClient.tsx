@@ -228,27 +228,27 @@ export default function ReviewClient({ job: initialJob }: { job: Job }) {
           {/* Draft / Pending Review actions */}
           {job.status === "draft" && (
             <>
-              <button onClick={() => callAction("generate-content")} disabled={loading} className="btn btn-primary">
+              <button onClick={() => callAction("generate-content")} disabled={loading !== null} className="btn btn-primary">
                 {loading === "generate-content" ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Generate Content</>}
               </button>
-              <button onClick={() => callAction("assemble-video")} disabled={loading || !job.script} className="btn btn-secondary">
+              <button onClick={() => callAction("assemble-video")} disabled={loading !== null || !job.script} className="btn btn-secondary">
                 {loading === "assemble-video" ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Assemble Video</>}
               </button>
             </>
           )}
 
           {job.status === "pending_review" && !job.videoUrl && job.script && (
-            <button onClick={handleAssemble} disabled={loading} className="btn btn-secondary">
+            <button onClick={handleAssemble} disabled={loading !== null} className="btn btn-secondary">
               {loading === "assemble-video" ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Assemble Video</>}
             </button>
           )}
 
           {job.status === "pending_review" && job.videoUrl && (
             <>
-              <button onClick={handleApprove} disabled={loading} className="btn btn-success">
+              <button onClick={handleApprove} disabled={loading !== null} className="btn btn-success">
                 {loading === "update-status" ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Approve & Publish</>}
               </button>
-              <button onClick={handleReject} disabled={loading} className="btn btn-danger">
+              <button onClick={handleReject} disabled={loading !== null} className="btn btn-danger">
                 {loading === "update-status" ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Reject</>}
               </button>
             </>
@@ -257,10 +257,10 @@ export default function ReviewClient({ job: initialJob }: { job: Job }) {
           {/* Approved state — ready to publish or schedule */}
           {job.status === "approved" && (
             <>
-              <button onClick={handlePublish} disabled={loading} className="btn btn-primary">
+              <button onClick={handlePublish} disabled={loading !== null} className="btn btn-primary">
                 {loading === "publish" ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Publish Now</>}
               </button>
-              <button onClick={handleSchedule} disabled={loading} className="btn btn-secondary">
+              <button onClick={handleSchedule} disabled={loading !== null} className="btn btn-secondary">
                 <Calendar className="h-4 w-4" /> Schedule
               </button>
             </>
@@ -268,7 +268,7 @@ export default function ReviewClient({ job: initialJob }: { job: Job }) {
 
           {/* Rejected / Published — secondary actions */}
           {job.status === "rejected" && (
-            <button onClick={handleRegenerate} disabled={loading} className="btn btn-primary">
+            <button onClick={handleRegenerate} disabled={loading !== null} className="btn btn-primary">
               {loading === "generate-content" ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Regenerate</>}
             </button>
           )}
@@ -313,7 +313,7 @@ export default function ReviewClient({ job: initialJob }: { job: Job }) {
               value={editData.hashtags}
               onChange={(e) => setEditData({ ...editData, hashtags: e.target.value })}
             />
-            <button onClick={saveMetadata} disabled={loading} className="btn btn-primary">
+            <button onClick={saveMetadata} disabled={loading !== null} className="btn btn-primary">
               Save
             </button>
           </div>

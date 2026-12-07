@@ -27,8 +27,8 @@ async function getValidAccessToken(tokenId: string): Promise<string> {
   if (expiresAt && expiresAt.getTime() < Date.now() + 60_000 && refreshToken) {
     const params = new URLSearchParams({
       grant_type: "refresh_token",
-      client_id: env.META_APP_ID,
-      client_secret: env.META_APP_SECRET,
+      client_id: env.META_APP_ID!,
+      client_secret: env.META_APP_SECRET!,
       access_token: refreshToken,
     });
     const res = await fetch(`${GRAPH}/oauth/access_token?${params}`);
@@ -189,7 +189,7 @@ export async function deleteMetaToken(id: string) {
 
 export function getMetaAuthUrl(state?: string): string {
   const params = new URLSearchParams({
-    client_id: env.META_APP_ID,
+    client_id: env.META_APP_ID!,
     redirect_uri: `${env.APP_URL}/api/auth/meta/callback`,
     response_type: "code",
     scope: env.META_SCOPE,
@@ -204,8 +204,8 @@ export async function exchangeMetaCode(code: string): Promise<{
   expiresAt: Date;
 }> {
   const params = new URLSearchParams({
-    client_id: env.META_APP_ID,
-    client_secret: env.META_APP_SECRET,
+    client_id: env.META_APP_ID!,
+    client_secret: env.META_APP_SECRET!,
     code,
     redirect_uri: `${env.APP_URL}/api/auth/meta/callback`,
   });

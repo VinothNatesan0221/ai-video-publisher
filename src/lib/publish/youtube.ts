@@ -53,7 +53,7 @@ export async function handleYouTubeCallback(code: string): Promise<{
 
   return {
     accessToken: tokens.tokens.access_token!,
-    refreshToken: tokens.tokens.refresh_token,
+    refreshToken: tokens.tokens.refresh_token ?? undefined,
     expiresAt: new Date(tokens.tokens.expiry_date ?? Date.now() + 3600_000),
     tokenType: tokens.tokens.token_type ?? "Bearer",
     profile: {
@@ -77,7 +77,6 @@ export async function saveYouTubeToken(params: {
       expiresAt: params.expiresAt,
       accountEmail: params.profile.email,
       accountId: params.profile.channelId,
-      accountEmail: params.profile.email,
       isActive: true,
     },
     create: {
@@ -167,8 +166,7 @@ export async function uploadToYouTube(params: YouTubeUploadParams): Promise<Publ
         mimeType: "video/mp4",
         body: require("fs").createReadStream(job.videoPath),
       },
-    },
-    { retries: 3 }
+    }
   );
 
   const videoId = res.data.id!;

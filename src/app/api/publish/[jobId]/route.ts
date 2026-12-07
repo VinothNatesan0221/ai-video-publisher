@@ -2,15 +2,18 @@ import { NextResponse } from "next/server";
 import { publishApprovedJob, scheduleApprovedJob, publishScheduledJobs } from "@/lib/publish";
 import type { PublishPlan } from "@/lib/publish";
 
-export async function POST(req: Request, { params }: { params: { jobId: string } }) {
+type Ctx = { params: Promise<{ jobId: string }> };
+
+export async function POST(req: Request, { params }: Ctx) {
   try {
+    const { jobId } = await params;
     const body = await req.json();
     const action = body.action ?? "publish";
     const plan: PublishPlan = body.plan;
 
     if (action === "publish") {
       if (!plan) return NextResponse.json({ error: "plan required" }, { status: 400 });
-      const result = await publishApprovedJob(params.jobId, plan);
+      const result = await publishApprovedJob(jobId, plan);
       return NextResponse.json(result);
     }
     if (action === "schedule") {
@@ -18,7 +21,7 @@ export async function POST(req: Request, { params }: { params: { jobId: string }
         return NextResponse.json({ error: "plan and scheduledFor required" }, { status: 400 });
       }
       const scheduledFor = new Date(body.scheduledFor);
-      const result = await scheduleApprovedJob(params.jobId, scheduledFor, plan);
+      const result = await scheduleApprovedJob(jobId, scheduledFor, plan);
       return NextResponse.json(result);
     }
     return NextResponse.json({ error: `Unknown action: ${action}` }, { status: 400 });

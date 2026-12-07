@@ -55,6 +55,11 @@ export async function assembleVideo(options: AssembleOptions): Promise<AssembleR
   } = options;
 
   const ffmpeg = findFfmpeg();
+  if (!ffmpeg) {
+    throw new Error(
+      "ffmpeg not found. Install ffmpeg or set VIDEO_GEN_URL to use an external video service."
+    );
+  }
   const exists = await fileExists(ffmpeg);
   if (!exists) {
     throw new Error(
@@ -186,6 +191,7 @@ async function fileExists(p: string): Promise<boolean> {
 export async function writePlaceholderAudio(path: string, seconds: number): Promise<void> {
   // Generate a short tone as fallback voiceover so the video is playable.
   const ffmpeg = findFfmpeg();
+  if (!ffmpeg) return;
   if (!(await fileExists(ffmpeg))) return;
   await runFfmpeg([
     "-y",
